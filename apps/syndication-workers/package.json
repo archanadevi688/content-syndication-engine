@@ -1,0 +1,11 @@
+{
+  "name": "@repo/syndication-workers",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/shared-types": "*"
+  }
+}
