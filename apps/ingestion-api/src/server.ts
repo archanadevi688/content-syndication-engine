@@ -9,24 +9,24 @@ const MONGO_URI = process.env.MONGO_URI ?? 'mongodb://localhost:27017/syndicatio
 
 app.use(express.json({ limit: '2mb' }));
 
-app.get('/health', (_req, res) => { 
-	res.status('200').json({ status: 'ok', service: 'ingestion-api' });
+app.get('/health', (_req, res) => {
+  res.status('200').json({ status: 'ok', service: 'ingestion-api' });
 });
 
 app.use('/webhooks', webhookRouter);
 
 async function start(): Promise<void> {
-	try {
-		await mongoose.connect(MONGO_URI);
-		console.log('Connected to MongoDB');
+  try {
+    await mongoose.connect(MONGO_URI);
+    console.log('Connected to MongoDB');
 
-		app.listen(PORT, () => {
-			console.log(`Ingestion API listening on port ${PORT}`);
-		});
-	} catch (error) {
-		console.error('Failed to start Ingestion API:', error);
-		process.exit(1);
-	}
+    app.listen(PORT, () => {
+      console.log(`Ingestion API listening on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to start Ingestion API:', error);
+    process.exit(1);
+  }
 }
 
 void start();
