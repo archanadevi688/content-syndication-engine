@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { Request, Response, NextFunction } from 'express';
 
-export function verifySignature(req: Request, res: Response, next: NextFunction): void {
+export function verifyWebhookSignature(req: Request, res: Response, next: NextFunction): void {
   const secret = process.env.WEBHOOK_SECRET;
   if (!secret) {
     res.status(500).json({ error: 'Server misconfiguration: WEBHOOK_SECRET not set' });
@@ -14,15 +14,15 @@ export function verifySignature(req: Request, res: Response, next: NextFunction)
     return;
   }
 
-  const rawBody = JSON.stringfy(req.body);
-  const expectedSignature = crypto.createHmac('sha256', secret).update(rawBody).digest(hex);
+  const rawBody = JSON.stringify(req.body);
+  const expectedSignature = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
 
   const sigBuffer = Buffer.from(signatureHeader, 'utf8');
   const expectedBuffer = Buffer.from(expectedSignature, 'utf8');
 
   if (
     sigBuffer.length !== expectedBuffer.length ||
-    !crypto.timingSafeEqual(sigbuffer, expectedBuffer)
+    !crypto.timingSafeEqual(sigBuffer, expectedBuffer)
   ) {
     res.status(401).json({ error: 'Invalid Webhook Signature' });
     return;
