@@ -24,14 +24,15 @@ flowchart LR
 ```
 
 ## Monorepo Structure
+
 - `apps/ingestion-api`: Express Webhook ingestion service with signature verification and MongoDB persistence.
 - `apps/syncdication-workers`: Isolated AWS Lammbda functions consuming SQS queues and uppdating the syndication state.
 - `packages/shared-types`: Shared Typescript interfaces and event contracts across services.
-- `infra/cdk`: Infrastructure as Code defining SNS topics,  SQS queues, DLQs, Lambdas, and DynamoDB tables.
+- `infra/cdk`: Infrastructure as Code defining SNS topics, SQS queues, DLQs, Lambdas, and DynamoDB tables.
 - `docs/adr`: Architecture Decision Records documenting key system design trade-offs ([ADR-001](./docs/adr/001-polyglot-persistence.md), [ADR-002](./docs/adr/002-sns-sqs-fanout-vs-direct-webhooks.md))
 
-
 ## Getting Started
+
 ```bash
 # Install dependecies across all workspaces
 npm install
@@ -39,6 +40,6 @@ npm install
 # Build all apps& packages
 npm run build
 
-# Run strict linting 
+# Run strict linting
 npm run lint
 ```
